@@ -14,7 +14,7 @@ let spritesDir = plipDir.appendingPathComponent("sprites")
 let inboxDir = plipDir.appendingPathComponent("inbox")
 
 /// Plip's width in points for each size the right-click menu offers.
-let sizes: [(name: String, width: CGFloat)] = [("Tiny", 48), ("Small", 72), ("Medium", 104), ("Large", 150)]
+let sizes: [(name: String, width: CGFloat)] = [("Tiny", 48), ("Small", 72), ("Medium", 104), ("Large", 142)]
 let defaultWidth: CGFloat = 72
 
 /// Just room for Plip (its art is 40 x 44) and a little shadow.
@@ -152,7 +152,12 @@ final class Handle: NSView {
 final class Overlay: NSObject, NSApplicationDelegate, WKNavigationDelegate {
     var plipWidth: CGFloat = {
         let saved = UserDefaults.standard.double(forKey: "width")
-        return saved > 0 ? saved : defaultWidth
+        guard saved > 0 else { return defaultWidth }
+        // A size saved by an older version (Large was 150) moves to the
+        // nearest size offered now, so the menu still ticks it.
+        let nearest = sizes.map(\.width).min { abs($0 - saved) < abs($1 - saved) } ?? defaultWidth
+        if nearest != saved { UserDefaults.standard.set(Double(nearest), forKey: "width") }
+        return nearest
     }()
     var panelSize: NSSize { panelFrameSize(for: plipWidth) }
 
