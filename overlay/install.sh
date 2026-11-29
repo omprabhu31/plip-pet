@@ -21,7 +21,7 @@ fi
 
 echo "Building Plip Overlay…"
 swiftc -O -swift-version 5 -o "$BUILD/PlipOverlay" "$HERE/PlipOverlay.swift" \
-  -framework AppKit -framework WebKit
+  -framework AppKit -framework WebKit -framework AVFoundation -framework Speech
 
 mkdir -p "$BUILD/Plip Overlay.app/Contents/MacOS"
 mv "$BUILD/PlipOverlay" "$BUILD/Plip Overlay.app/Contents/MacOS/PlipOverlay"
@@ -33,10 +33,12 @@ cat > "$BUILD/Plip Overlay.app/Contents/Info.plist" <<PLIST
   <key>CFBundleName</key><string>Plip Overlay</string>
   <key>CFBundleExecutable</key><string>PlipOverlay</string>
   <key>CFBundlePackageType</key><string>APPL</string>
-  <key>CFBundleShortVersionString</key><string>0.6.0</string>
+  <key>CFBundleShortVersionString</key><string>0.7.0</string>
   <key>LSMinimumSystemVersion</key><string>13.0</string>
   <key>LSUIElement</key><true/>
   <key>NSHighResolutionCapable</key><true/>
+  <key>NSMicrophoneUsageDescription</key><string>Plip listens while you dictate a prompt for Claude in its ask bar.</string>
+  <key>NSSpeechRecognitionUsageDescription</key><string>Plip turns what you say into text for your prompt, on this Mac.</string>
 </dict></plist>
 PLIST
 codesign --force --sign - "$BUILD/Plip Overlay.app" >/dev/null

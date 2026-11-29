@@ -67,8 +67,15 @@ with your Mac just like the Claude desktop app does. macOS may show a
 - **Click** to open the Claude app: it comes to the front, or starts if it's closed.
 - **Option-click** to pet it. Pets count toward the same total as the pane's button.
 - **Hover** over Plip to pet it: heart eyes while the pointer is on it, back to normal the moment it leaves. Each visit counts as one pet; move away for a few seconds to pet it again.
+- **Chat with Claude from the hover bar**, without opening the Claude app. Hovering also brings up a small dark bar under Plip (over it when Plip sits at the bottom of the screen):
+  - **Compose** (the pencil) starts a new chat. Type a message and press Return: it's sent straight away, the bar closes, and a bubble over Plip shows your message and "Thinking…" while Plip works. Then the answer streams in, a green tick appears and Plip cheers. Escape closes the box and keeps what you typed for next time.
+  - **The bubble**: hover over it for **×** (dismiss) and **↩**, which opens a **Follow up** box at the bottom of the bubble. Type and press Return to carry on the same conversation (Claude remembers what was said); Escape closes the box. Click the bubble to read the whole answer, and click again to fold it.
+  - **^** appears on the bar once there's a conversation, and brings the bubble back after you've dismissed it.
+  - **Dictate** (the waveform) types what you say into the box. It stops after a two-second pause, or click the waveform again; then press Return to send. Speech recognition runs on your Mac, so your voice isn't sent anywhere. The first time, macOS asks to let Plip Overlay use the microphone and speech recognition (and may ask again after you reinstall the overlay).
+
+  Chats go through the Claude Code command-line tool (`claude -p`), signed in as you and with every tool turned off, so it's just a conversation; it needs Claude Code installed and signed in, and counts towards your plan's usage like any other session. Chats don't appear in the Claude app's chat list. They're saved as Claude Code sessions in `~/.plip/chat`, so `claude --resume` run from that folder lists them.
 - **Play something in Apple Music** and Plip dances, switching at random every 10 to 15 seconds between ten dances: the groove, a twirl under sweeping spotlights, confetti jumps, the robot, head-banging with lightning, a moonwalk through fog, a breakdance windmill, a party with two tiny droplet friends, a jelly wobble, and rainbow mode. It stops when the music pauses, stops or Music quits. Only Apple Music counts, and if music was already playing when Plip started, it joins in at the next play, pause or track change.
-- **Right-click** to open Claude, pet, turn dancing to Apple Music on or off, change its size (Tiny, Small, Medium, Large; Medium, 100 points wide, is the default), move it back to the corner, hide it until your next login, or turn the overlay off.
+- **Right-click** to open Claude, ask Claude, pet, change its size (Tiny, Small, Medium, Large; Small is the default), turn dancing to Apple Music or the hover bar on or off, move it back to the corner, hide it until your next login, or turn the overlay off.
 
 ### Turning the overlay off and on
 
